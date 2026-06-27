@@ -1,0 +1,41 @@
+[project]
+name = "inference-engineering"
+version = "0.1.0"
+description = "Hands-on inference engineering — Python experiments"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.3",
+    "transformers>=4.41",
+    "sentencepiece>=0.2",
+    "numpy>=1.26",
+    "psutil>=5.9",
+    "rich>=13",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-benchmark>=4",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+ie = "inference_engine.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/inference_engine"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
